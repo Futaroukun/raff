@@ -21,10 +21,11 @@ const MIME_TYPES = {
 };
 
 function getLocalIPs() {
-  const nets = os.networkInterfaces();
+  let nets;
+  try { nets = os.networkInterfaces(); } catch { return []; }
   const results = [];
   for (const name of Object.keys(nets)) {
-    for (const net of nets[name]) {
+    for (const net of nets[name] || []) {
       if (net.family === 'IPv4' && !net.internal) {
         results.push(net.address);
       }
@@ -34,11 +35,23 @@ function getLocalIPs() {
 }
 
 const server = http.createServer((req, res) => {
-  let cleanUrl = req.url.split('?')[0];
-  if (cleanUrl === '/' || cleanUrl === '') cleanUrl = '/index.html';
-
-  const normalized = path.normalize(cleanUrl).replace(/^(\.\.[\/\\])+/, '');
-  const filePath = path.join(ROOT, normalized);
+  if (!['GET', 'HEAD'].includes(req.method)) {
+    res.writeHead(405, { Allow: 'GET, HEAD' });
+    res.end();
+    return;
+  }
+  let cleanUrl;
+  try { cleanUrl = decodeURIComponent(req.url.split('?')[0]); }
+  catch { res.writeHead(400); res.end('Bad Request'); return; }
+  if (cleanUrl === '/') cleanUrl = '/index.html';
+  const filePath = path.resolve(ROOT, '.' + cleanUrl);
+  const relative = path.relative(ROOT, filePath);
+  if (relative.startsWith('..') || path.isAbsolute(relative) ||
+      relative.split(path.sep).some(part => part.startsWith('.')) ||
+      !['.html', '.css', '.js', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.ico'].includes(path.extname(filePath)) ||
+      path.basename(filePath) === 'server.js') {
+    res.writeHead(404); res.end('404 Not Found'); return;
+  }
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
@@ -56,7 +69,10 @@ const server = http.createServer((req, res) => {
       'Cache-Control': 'no-cache'
     });
 
+    if (req.method === 'HEAD') { res.end(); return; }
     const stream = fs.createReadStream(filePath);
+    stream.on('error', () => res.destroy());
+    res.on('close', () => stream.destroy());
     stream.pipe(res);
   });
 });

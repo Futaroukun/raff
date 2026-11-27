@@ -39,7 +39,7 @@ window.PROFILE_CONFIG = {
       title: "Saluran WhatsApp",
       subtitle: "Pembaruan rilis script, tips & info",
       badge: "Gabung",
-      url: "https://whatsapp.com/channel/",
+      url: "https://whatsapp.com/channel/0029VbCZyEa7NoZvaE75yY00",
       icon: "channel",
       accent: "channel"
     },

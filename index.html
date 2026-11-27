@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Raff — Pusat Tautan & Portofolio</title>
   <meta name="description" content="Pusat komunikasi resmi dan tautan langsung WhatsApp, Saluran WhatsApp, Instagram, dan TikTok.">
-  <meta name="theme-color" content="#0C0D10">
+  <meta name="theme-color" content="#f7f1e7">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Raff — Pusat Tautan & Portofolio">
@@ -16,8 +16,6 @@
 <body>
 
   <main class="wrapper" id="main-content">
-    
-    <!-- Top Utility Bar: Theme Toggle & Quick Share -->
     <header class="top-nav">
       <div class="network-badge" id="live-indicator">
         <span class="pulse-dot"></span>
@@ -26,17 +24,17 @@
 
       <div class="top-actions">
         <button type="button" class="icon-btn" id="btn-theme" title="Beralih Tema (Gelap / Terang)" aria-label="Beralih Tema">
-          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" focusable="false" class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" focusable="false" class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
         <button type="button" class="icon-btn" id="btn-share" title="Bagikan Halaman" aria-label="Bagikan Halaman">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
             <polyline points="16 6 12 2 8 6"></polyline>
             <line x1="12" y1="2" x2="12" y2="15"></line>
@@ -44,24 +42,19 @@
         </button>
       </div>
     </header>
-
-    <!-- Rich Profile Card -->
     <section class="profile-card">
-      <div class="card-pattern-strip" aria-hidden="true"></div>
 
-      <div class="profile-avatar-wrap" id="avatar-wrap" role="button" tabindex="0" title="Klik untuk memperbesar / mengecilkan foto" aria-label="Foto Profil" aria-expanded="false">
-        <div class="profile-avatar" id="user-avatar">
+
+      <button type="button" class="profile-avatar-wrap" id="avatar-wrap" title="Klik untuk memperbesar / mengecilkan foto" aria-label="Foto Profil" aria-expanded="false">
+        <span class="profile-avatar" id="user-avatar">
           <span>R</span>
-        </div>
-        <span class="status-indicator" title="Aktif"></span>
-      </div>
+        </span>
+        <span class="status-indicator" aria-hidden="true"></span>
+      </button>
 
       <div class="profile-meta">
         <div class="name-row">
           <h1 class="profile-name" id="user-name">Raff</h1>
-          <svg class="verified-badge" viewBox="0 0 24 24" fill="none" title="Terverifikasi">
-            <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-          </svg>
         </div>
         <span class="profile-handle" id="user-handle">@raff</span>
         <div class="role-badge" id="user-role">Fullstack Developer & Systems Builder</div>
@@ -73,35 +66,29 @@
 
       <div class="tags-row" id="user-tags"></div>
     </section>
-
-    <!-- Links Section -->
     <section class="links-section" aria-label="Daftar Tautan Utama">
       <div class="section-title-wrap">
-        <span class="section-heading">Kanal & Tautan Utama</span>
-        <span class="section-badge">4 Terverifikasi</span>
+        <h2 class="section-heading">Temukan saya di sini.</h2>
+        <span class="section-badge" id="links-count">5 tautan</span>
       </div>
 
-      <nav class="links-stack" id="links-stack"></nav>
+      <nav aria-label="Kanal Raff" class="links-stack" id="links-stack"></nav>
     </section>
-
-    <!-- Quick Direct Contact Card -->
-    <section class="contact-card" id="contact-card" role="button" tabindex="0" title="Klik untuk menyalin email">
-      <div class="contact-info">
+    <button type="button" class="contact-card" id="contact-card" title="Klik untuk menyalin email">
+      <span class="contact-info">
         <span class="contact-label" id="contact-label">Email Bisnis</span>
         <span class="contact-value" id="contact-val">mraflisetiawan075@gmail.com</span>
-      </div>
-      <div class="contact-action">
+      </span>
+      <span class="contact-action">
         <span class="copy-badge" id="copy-badge-text">Salin</span>
-        <div class="contact-icon-wrap" id="contact-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <span class="contact-icon-wrap" id="contact-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
+        </span>
+      </span>
+    </button>
     <footer class="footer">
       <div class="footer-meta">
         <span>&copy; <span id="current-year">2026</span> <span id="footer-author">Raff</span></span>
@@ -111,10 +98,8 @@
     </footer>
 
   </main>
-
-  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite">
-    <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <svg aria-hidden="true" focusable="false" class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="20 6 9 17 4 12"></polyline>
     </svg>
     <span id="toast-text">Tersalin ke papan klip</span>
